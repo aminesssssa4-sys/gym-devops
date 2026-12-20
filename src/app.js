@@ -21,7 +21,7 @@ app.get('/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
     res.json({ status: 'ok', db: 'connected' });
-  } catch (e) {
+  } catch {
     res.status(500).json({ status: 'error' });
   }
 });
